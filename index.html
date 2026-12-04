@@ -11,13 +11,8 @@
   <meta property="og:image" content="assets/avatar.jpg">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="style.css">
-  <script>
-    // aplica o tema salvo antes da primeira pintura
-    try {
-      var t = localStorage.getItem('theme');
-      if (t) document.documentElement.dataset.theme = t;
-    } catch (e) {}
-  </script>
+  <!-- sem defer: o tema salvo precisa ser aplicado antes da primeira pintura -->
+  <script src="tema.js"></script>
 </head>
 <body>
   <a class="skip" href="#conteudo">Pular para o conteúdo</a>

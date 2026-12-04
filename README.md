@@ -38,13 +38,9 @@ Depois do merge na `main`, implante o app `portfolio` no Coolify (botão Deploy 
 
 O site é montado pelo buildpack do Coolify, sem nginx próprio. Os cabeçalhos (HSTS, CSP, `X-Frame-Options`, Permissions-Policy) ficam no Traefik da VPS, em `/data/coolify/proxy/dynamic/portfolio-headers.yaml`; a cópia está no repo privado `ssdvd/vps-ssdvdlab`. O router de lá aponta para o serviço `https-0-mdpfxgkaejmhprwkoalkta8m@docker`: se o app for recriado, o UUID muda e o arquivo precisa ser ajustado.
 
-A CSP libera os `<script>` inline do tema pelo hash. **Se mudar um script inline**, recalcule os hashes a partir do HTML servido (não da cópia local: o CRLF muda o hash) e troque no arquivo:
+A CSP não libera script inline. Todo JavaScript fica em arquivo: `script.js` (interações) e `tema.js` (aplica o tema salvo; é carregado no `<head>` sem `defer` para não piscar o tema errado). **Não coloque `<script>` inline, `onclick=` nem `style=` no HTML**: o navegador bloqueia. Se precisar mesmo, a CSP terá que ganhar o hash do trecho, em `portfolio-headers.yaml`.
 
-```bash
-curl -s https://portfolio.ssdvdlab.tech/ | python3 -c "import sys,re,hashlib,base64;[print(base64.b64encode(hashlib.sha256(s.encode()).digest()).decode()) for s in re.findall(r'<script>(.*?)</script>',sys.stdin.read(),re.S)]"
-```
-
-Depois, abra o site e confira o console do navegador: não pode haver violação de CSP. Script externo (`.js`) não precisa de hash.
+Depois de publicar, abra o site e confira o console do navegador: não pode haver violação de CSP.
 
 ## Contato
 
