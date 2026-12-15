@@ -1,0 +1,80 @@
+# Site estático, sem testes: na main, deploy no Coolify.
+# O repo é público e não pode chamar o workflow privado ssdvd/ci, então o job de lá está
+# copiado aqui. Se mudar o deploy-coolify.yml do ssdvd/ci, mudar aqui também.
+name: CI/CD
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  # Não são segredos: identificam a trust credential do Tailscale (OIDC do GitHub).
+  TS_CLIENT_ID: Ts5J6pr5Hz11CNTRL-kX3qv1ce5k11CNTRL
+  TS_AUDIENCE: api.tailscale.com/Ts5J6pr5Hz11CNTRL-kX3qv1ce5k11CNTRL
+  # IP da VPS na tailnet (srv2082640). Se mudar, mudar aqui e no repo vps-ssdvdlab.
+  COOLIFY_HOST: coolify.priv.ssdvdlab.tech
+  COOLIFY_IP: 100.89.6.32
+
+concurrency:
+  group: deploy-coolify-portfolio
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - name: Entrar na tailnet
+        uses: tailscale/github-action@064b10558093f38325e838ddea35486bdc6b1d5c # v4.4.0
+        with:
+          oauth-client-id: ${{ env.TS_CLIENT_ID }}
+          audience: ${{ env.TS_AUDIENCE }}
+          tags: tag:ci
+          log-mode: quiet
+
+      - name: Pedir o deploy e acompanhar até o fim
+        env:
+          TOKEN: ${{ secrets.COOLIFY_DEPLOY_TOKEN }}
+          UUID: mdpfxgkaejmhprwkoalkta8m
+          LIMITE: 20
+        run: |
+          set -euo pipefail
+          # --resolve força o caminho pela tailnet, seja qual for o DNS do runner.
+          # Uso: api MÉTODO caminho
+          api() {
+            curl -fsS --retry 3 -X "$1" --resolve "$COOLIFY_HOST:443:$COOLIFY_IP" \
+              -H "Authorization: Bearer $TOKEN" "https://$COOLIFY_HOST/api/v1/$2"
+          }
+
+          resposta=$(api POST "deploy?uuid=$UUID")
+          deploy=$(echo "$resposta" | jq -r '.deployments[0].deployment_uuid // empty')
+          if [ -z "$deploy" ]; then
+            echo "::error::O Coolify não aceitou o deploy: $resposta"
+            exit 1
+          fi
+          echo "Deploy $deploy na fila."
+
+          fim=$(( $(date +%s) + LIMITE * 60 ))
+          while [ "$(date +%s)" -lt "$fim" ]; do
+            status=$(api GET "deployments/$deploy" | jq -r '.status')
+            case "$status" in
+              finished)
+                echo "Deploy concluído."
+                exit 0 ;;
+              failed|cancelled*|error)
+                echo "::error::Deploy terminou como '$status'. Veja o log no Coolify."
+                exit 1 ;;
+              *)
+                echo "$(date +%T) $status"
+                sleep 15 ;;
+            esac
+          done
+          echo "::error::Deploy não terminou em $LIMITE minutos."
+          exit 1

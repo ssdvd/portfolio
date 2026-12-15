@@ -32,7 +32,7 @@ assets/      # avatar, favicon e badges das certificações
 
 ## Publicação
 
-Depois do merge na `main`, implante o app `portfolio` no Coolify (botão Deploy ou `POST /api/v1/deploy?uuid=mdpfxgkaejmhprwkoalkta8m`).
+Deploy automático: o push na `main` roda o workflow [.github/workflows/ci.yml](.github/workflows/ci.yml), que entra na tailnet e faz o deploy do app `portfolio` no Coolify. Para refazer sem push: Actions → CI/CD → Run workflow.
 
 ### Cabeçalhos de segurança
 
