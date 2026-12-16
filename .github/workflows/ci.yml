@@ -1,6 +1,6 @@
 # Testes do site estático em todo push e PR. Na main, se passarem, deploy no Coolify.
-# O repo é público e não pode chamar o workflow privado ssdvd/ci, então o job de lá está
-# copiado aqui. Se mudar o deploy-coolify.yml do ssdvd/ci, mudar aqui também.
+# O repo é público e não pode chamar o workflow privado ssdvd/ssdvdlab-ci, então o job de lá está
+# copiado aqui. Se mudar o deploy-coolify.yml do ssdvd/ssdvdlab-ci, mudar aqui também.
 name: CI/CD
 
 on:

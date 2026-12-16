@@ -49,7 +49,7 @@ O workflow [.github/workflows/ci.yml](.github/workflows/ci.yml) roda o job `test
 
 ### Cabeçalhos de segurança
 
-O site é montado pelo buildpack do Coolify, sem nginx próprio. Os cabeçalhos (HSTS, CSP, `X-Frame-Options`, Permissions-Policy) ficam no Traefik da VPS, em `/data/coolify/proxy/dynamic/portfolio-headers.yaml`; a cópia está no repo privado `ssdvd/vps-ssdvdlab`. O router de lá aponta para o serviço `https-0-mdpfxgkaejmhprwkoalkta8m@docker`: se o app for recriado, o UUID muda e o arquivo precisa ser ajustado.
+O site é montado pelo buildpack do Coolify, sem nginx próprio. Os cabeçalhos (HSTS, CSP, `X-Frame-Options`, Permissions-Policy) ficam no Traefik da VPS, em `/data/coolify/proxy/dynamic/portfolio-headers.yaml`; a cópia está no repo privado `ssdvd/ssdvdlab-vps`. O router de lá aponta para o serviço `https-0-mdpfxgkaejmhprwkoalkta8m@docker`: se o app for recriado, o UUID muda e o arquivo precisa ser ajustado.
 
 A CSP não libera script inline. Todo JavaScript fica em arquivo: `script.js` (interações) e `tema.js` (aplica o tema salvo; é carregado no `<head>` sem `defer` para não piscar o tema errado). **Não coloque `<script>` inline, `onclick=` nem `style=` no HTML**: o navegador bloqueia. Se precisar mesmo, a CSP terá que ganhar o hash do trecho, em `portfolio-headers.yaml`.
 
