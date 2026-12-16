@@ -27,12 +27,25 @@ Acesse <http://localhost:8000>.
 index.html   # conteúdo da página
 style.css    # estilos e temas
 script.js    # alternância de tema e filtro de projetos
+tema.js      # aplica o tema salvo antes da primeira pintura
+painel-shorts/  # páginas do Painel de Shorts (sobre e privacidade)
 assets/      # avatar, favicon e badges das certificações
+tests/       # testes do site (Python stdlib + Node)
 ```
 
-## Publicação
+## Testes
 
-Deploy automático: o push na `main` roda o workflow [.github/workflows/ci.yml](.github/workflows/ci.yml), que entra na tailnet e faz o deploy do app `portfolio` no Coolify. Para refazer sem push: Actions → CI/CD → Run workflow.
+Só biblioteca padrão do Python e Node, sem instalar nada:
+
+```bash
+python -m unittest discover -s tests -v
+```
+
+Cobrem todas as páginas `.html` do repo: HTML bem formado, `ids` únicos, âncoras internas, todo `src`/`href` local (e `url()` dos CSS) apontando para arquivo que existe, links externos só com `https`, nada que a CSP bloqueie (`<script>` inline, atributos `on*=`, `javascript:`, `style=` ou script de outro domínio), `node --check` em todo `.js`, ids e classes que cada `.js` procura existindo nas páginas que o carregam e filtros de projeto batendo com as categorias.
+
+## CI/CD e publicação
+
+O workflow [.github/workflows/ci.yml](.github/workflows/ci.yml) roda o job `testes` em todo push e pull request. Na `main` (push ou Run workflow), se os testes passarem, o job `deploy` entra na tailnet e faz o deploy do app `portfolio` no Coolify. Para refazer sem push: Actions → CI/CD → Run workflow.
 
 ### Cabeçalhos de segurança
 

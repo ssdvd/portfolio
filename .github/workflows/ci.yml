@@ -1,4 +1,4 @@
-# Site estático, sem testes: na main, deploy no Coolify.
+# Testes do site estático em todo push e PR. Na main, se passarem, deploy no Coolify.
 # O repo é público e não pode chamar o workflow privado ssdvd/ci, então o job de lá está
 # copiado aqui. Se mudar o deploy-coolify.yml do ssdvd/ci, mudar aqui também.
 name: CI/CD
@@ -6,6 +6,7 @@ name: CI/CD
 on:
   push:
     branches: [main]
+  pull_request:
   workflow_dispatch:
 
 permissions:
@@ -19,12 +20,30 @@ env:
   COOLIFY_HOST: coolify.priv.ssdvdlab.tech
   COOLIFY_IP: 100.89.6.32
 
-concurrency:
-  group: deploy-coolify-portfolio
-  cancel-in-progress: false
-
 jobs:
+  testes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.14"
+
+      # Só biblioteca padrão do Python e o Node que já vem no runner.
+      - name: Testes (HTML, links, CSP, JS e seletores)
+        run: python -m unittest discover -s tests -v
+
   deploy:
+    needs: testes
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    # Só o deploy entra na fila; os testes de PR rodam em paralelo.
+    concurrency:
+      group: deploy-coolify-portfolio
+      cancel-in-progress: false
     runs-on: ubuntu-latest
     timeout-minutes: 30
     permissions:
