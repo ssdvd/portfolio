@@ -15,6 +15,7 @@
   <script src="tema.js"></script>
 </head>
 <body>
+  <canvas id="luz" aria-hidden="true"></canvas>
   <a class="skip" href="#conteudo">Pular para o conteúdo</a>
 
   <header class="topbar">
@@ -38,7 +39,7 @@
     <section class="hero wrap" id="topo">
       <div class="hero-text">
         <p class="prompt"><span>$</span> whoami</p>
-        <h1>David Santana</h1>
+        <h1><span>David</span> <span>Santana</span></h1>
         <p class="role">Analista Cloud na BRLink</p>
         <p class="meta">2x AWS Certified · Azure Certified · Itaquaquecetuba, São Paulo</p>
         <p class="lead">
@@ -65,7 +66,7 @@
     </section>
 
     <section class="wrap" id="sobre">
-      <h2><span>01.</span> Sobre</h2>
+      <h2>Sobre</h2>
       <div class="about">
         <div>
           <p>
@@ -88,12 +89,12 @@
     </section>
 
     <section class="wrap" id="experiencia">
-      <h2><span>02.</span> Experiência</h2>
+      <h2>Experiência</h2>
       <ol class="timeline">
         <li>
           <div class="when">jul 2024 até hoje</div>
           <div>
-            <h3>Analista Cloud <span>· BRLink</span></h3>
+            <h3>Analista Cloud <span>na BRLink</span></h3>
             <p class="where">São Paulo, Brasil</p>
             <p>
               Atuação em ambiente de alta complexidade, com bilhões de acessos mensais e milhões de
@@ -114,7 +115,7 @@
         <li>
           <div class="when">set 2018 a jul 2024</div>
           <div>
-            <h3>Técnico em Informática <span>· Hospital Santa Marcelina</span></h3>
+            <h3>Técnico em Informática <span>no Hospital Santa Marcelina</span></h3>
             <p class="where">Itaquaquecetuba, SP</p>
             <ul class="bullets">
               <li><strong>Servidores:</strong> virtualização com Proxmox, implantações e migrações de servidores Windows e Linux, migração de aplicações e rotinas de backup.</li>
@@ -129,7 +130,7 @@
         <li>
           <div class="when">set 2017 a set 2018</div>
           <div>
-            <h3>Jovem Aprendiz em T.I. <span>· Hospital Santa Marcelina</span></h3>
+            <h3>Jovem Aprendiz em T.I. <span>no Hospital Santa Marcelina</span></h3>
             <p class="where">Itaquaquecetuba, SP</p>
             <p>Montagem e manutenção preventiva de computadores, cabeamento, instalação de impressoras e softwares e checklist de funcionamento dos serviços do setor.</p>
           </div>
@@ -145,10 +146,10 @@
     </section>
 
     <section class="wrap" id="skills">
-      <h2><span>03.</span> Skills</h2>
+      <h2>Skills</h2>
       <div class="skills">
         <article>
-          <h3>Cloud · AWS</h3>
+          <h3>Cloud (AWS)</h3>
           <ul class="tags"><li>EC2</li><li>ELB</li><li>ASG</li><li>S3</li><li>VPC</li><li>ECR</li><li>ECS</li><li>EKS</li><li>RDS</li><li>Lightsail</li><li>Elastic Beanstalk</li></ul>
         </article>
         <article>
@@ -175,7 +176,7 @@
     </section>
 
     <section class="wrap" id="certificacoes">
-      <h2><span>04.</span> Certificações</h2>
+      <h2>Certificações</h2>
       <div class="certs">
         <a class="cert" href="https://www.credly.com/badges/619d43e9-e230-4e63-bf84-3a4b8673ea0a" target="_blank" rel="noopener">
           <img src="assets/aws-saa.png" alt="" width="88" height="88" loading="lazy">
@@ -214,11 +215,11 @@
           <div><h3>Lifelong Learning</h3><p>Certiprof · abr 2022</p></div>
         </a>
       </div>
-      <p class="more"><a href="https://www.credly.com/users/dss" target="_blank" rel="noopener">Verificar todas no Credly →</a></p>
+      <p class="more"><a href="https://www.credly.com/users/dss" target="_blank" rel="noopener">Verificar todas no Credly</a></p>
     </section>
 
     <section class="wrap" id="projetos">
-      <h2><span>05.</span> Projetos</h2>
+      <h2>Projetos</h2>
       <div class="filters" role="group" aria-label="Filtrar projetos">
         <button type="button" class="chip on" data-filter="all" aria-pressed="true">Todos</button>
         <button type="button" class="chip" data-filter="iac" aria-pressed="false">Infra como código</button>
@@ -303,11 +304,11 @@
           <ul class="tags"><li>Terraform</li><li>Ansible</li><li>Django</li></ul>
         </a>
       </div>
-      <p class="more"><a href="https://github.com/ssdvd?tab=repositories" target="_blank" rel="noopener">Ver todos os repositórios no GitHub →</a></p>
+      <p class="more"><a href="https://github.com/ssdvd?tab=repositories" target="_blank" rel="noopener">Ver todos os repositórios no GitHub</a></p>
     </section>
 
     <section class="wrap contact" id="contato">
-      <h2><span>06.</span> Contato</h2>
+      <h2>Contato</h2>
       <p class="lead">Aberto a conversas sobre Cloud, DevOps e oportunidades. Me chama:</p>
       <div class="cta">
         <a class="btn primary" href="mailto:david.santana98@hotmail.com">david.santana98@hotmail.com</a>
@@ -325,5 +326,6 @@
   </footer>
 
   <script src="script.js"></script>
+  <script src="luz.js" type="module"></script>
 </body>
 </html>

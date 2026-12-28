@@ -28,6 +28,7 @@ index.html   # conteúdo da página
 style.css    # estilos e temas
 script.js    # alternância de tema e filtro de projetos
 tema.js      # aplica o tema salvo antes da primeira pintura
+luz.js       # luz animada do topo (WebGL, sem biblioteca)
 painel-shorts/  # páginas do Painel de Shorts (sobre e privacidade)
 assets/      # avatar, favicon e badges das certificações
 tests/       # testes do site (Python stdlib + Node)
